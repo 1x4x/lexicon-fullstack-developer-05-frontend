@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Övning 1 · 2D-garaget med CSS Grid</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:0;background:#0b1118;color:#d4deea;font:16px/1.65 system-ui,sans-serif}
+main{width:min(90%,840px);margin:42px auto 70px}
+header{border-top:3px solid #53dfa7;padding-top:22px}
+small,h2,code{color:#77e9bb}
+small{font-weight:750;letter-spacing:.13em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.2;color:white;margin:10px 0 20px}
+h2{font-size:21px;margin:32px 0 10px}
+p{margin:8px 0}
+aside,pre{background:#15212c;padding:16px 20px;border-radius:8px}
+aside{border-left:3px solid #53dfa7}
+ol{padding-left:24px}
+li{padding:4px 0 4px 6px}
+li::marker{color:#77e9bb;font-weight:bold}
+code{font-size:.94em}
+pre{overflow:auto;font:14px/1.55 monospace}
+summary{cursor:pointer;color:#a6cfff;padding:10px 0}
+iframe{display:block;width:100%;height:346px;border:1px solid #334155;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>ÖVNING 1 · CSS GRID</small>
+<h1>2D-garaget (CSS Grid)</h1>
+<aside><strong>Fokus</strong> – Att använda tvådimensionell layout (rader OCH kolumner samtidigt), numrerade grid-linjer (<code>grid-column</code> / <code>grid-row</code>) och att bygga en dedikerad körbana mitt i garaget där inga bilar får stå.</aside>
+</header>
+<h2>Instruktion</h2>
+<p>Du har fått i uppdrag att rita upp ett modernt, strukturerat parkeringsgarage med CSS Grid. Det räcker inte med att bilarna bara lägger sig på en rad. Garaget ska ha en strikt arkitektonisk layout.</p>
+<ol>
+<li>Garaget ska bestå av exakt <strong>3 kolumner och 3 rader</strong>.</li>
+<li>Sidokolumnerna ska vara parkeringsplatser, men den mittersta kolumnen ska vara en tom körbana (<code>road</code>) där bilarna kan köra in och ut.</li>
+<li>Du ska placera ut bilarna på specifika platser i nätet med hjälp av <code>grid-column</code> och <code>grid-row</code>.</li>
+<li><strong>Specialutmaning</strong> – Bil 5 (<code>.vip-limo</code>) är en lång limousine. Du måste använda <code>span</code> för att få den bilen att ta upp två parkeringsrutor på höjden utan att den kraschar in i körbanan!</li>
+</ol>
+<h2>Startkod (HTML)</h2>
+<p>Använd filen <code>Övning2.html</code> eller kopiera startkoden nedan. Den innehåller klasser för garaget, rutorna och bilarna samt lite färg-id för bilarna.</p>
+<details><summary>Visa startkoden</summary><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;sv&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;CSS Grid Garage&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;garage-grid.css&quot;&gt;
+&lt;/head&gt;
+&lt;style&gt;
+    &lt;/style&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;garage-container&quot;&gt;
+        &lt;h1&gt;CSS Grid Parkeringshus (2D)&lt;/h1&gt;
+        
+        &lt;div class=&quot;grid-garage&quot;&gt;
+            &lt;div class=&quot;roadway&quot;&gt;⬇️ INFART / KÖRBANA ⬆️&lt;/div&gt;
+
+            &lt;div class=&quot;parking-spot spot-1&quot;&gt;🚗&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-2&quot;&gt;🚕&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-3&quot;&gt;🚙&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-4&quot;&gt;🚌&lt;/div&gt;
+            &lt;div class=&quot;parking-spot vip-limo&quot;&gt;🚐💨&lt;/div&gt; &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+<h2>Exempel på slutresultat</h2>
+<iframe title="Parkeringshus med fem fordon och fri körbana" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;sv&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;CSS Grid Garage&lt;/title&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;style&gt;
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #0f172a;
+            font-family: system-ui, sans-serif;
+        }
+        .garage-container {
+            width: min(100vw, 840px);
+            padding: clamp(10px, 2vw, 20px);
+            background: #0f172a;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(16px, 3vw, 20px);
+            color: #c084fc;
+        }
+        .grid-garage {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            grid-template-rows: repeat(3, 72px);
+            gap: clamp(5px, 1vw, 10px);
+            padding: clamp(5px, 1.2vw, 12px);
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+        }
+        .roadway, .parking-spot {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+        .roadway {
+            grid-column: 2;
+            grid-row: 1 / 4;
+            background: #0f172a;
+            border-inline: 3px dashed #e2e8f0;
+            color: #cbd5e1;
+            font-size: clamp(11px, 1.8vw, 16px);
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+        .parking-spot {
+            background: #334155;
+            border: 2px solid #94a3b8;
+            border-radius: 7px;
+            font-size: clamp(22px, 5vw, 36px);
+        }
+        .spot-1 { grid-column: 1; grid-row: 1; }
+        .spot-2 { grid-column: 3; grid-row: 1; }
+        .spot-3 { grid-column: 1; grid-row: 2; }
+        .spot-4 { grid-column: 1; grid-row: 3; }
+        .vip-limo {
+            grid-column: 3;
+            grid-row: 2 / span 2;
+            background: #3b0764;
+            border-color: #a855f7;
+            font-size: clamp(18px, 4vw, 32px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;garage-container&quot;&gt;
+        &lt;h1&gt;CSS Grid Parkeringshus (2D)&lt;/h1&gt;
+        
+        &lt;div class=&quot;grid-garage&quot;&gt;
+            &lt;div class=&quot;roadway&quot;&gt;⬇️ INFART / KÖRBANA ⬆️&lt;/div&gt;
+
+            &lt;div class=&quot;parking-spot spot-1&quot;&gt;🚗&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-2&quot;&gt;🚕&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-3&quot;&gt;🚙&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-4&quot;&gt;🚌&lt;/div&gt;
+            &lt;div class=&quot;parking-spot vip-limo&quot;&gt;🚐💨&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</main>
+</body>
+</html>

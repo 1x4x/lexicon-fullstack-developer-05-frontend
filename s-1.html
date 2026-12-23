@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Grid Garage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f1f5f9;
+            font-family: system-ui, sans-serif;
+        }
+        .garage-container {
+            width: min(94vw, 840px);
+            padding: clamp(10px, 2vw, 20px);
+            background: #0f172a;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(16px, 3vw, 20px);
+            color: #c084fc;
+        }
+        .grid-garage {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            grid-template-rows: repeat(3, 72px);
+            gap: clamp(5px, 1vw, 10px);
+            padding: clamp(5px, 1.2vw, 12px);
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+        }
+        .roadway, .parking-spot {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+        .roadway {
+            grid-column: 2;
+            grid-row: 1 / 4;
+            background: #0f172a;
+            border-inline: 3px dashed #e2e8f0;
+            color: #cbd5e1;
+            font-size: clamp(11px, 1.8vw, 16px);
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+        .parking-spot {
+            background: #334155;
+            border: 2px solid #94a3b8;
+            border-radius: 7px;
+            font-size: clamp(22px, 5vw, 36px);
+        }
+        .spot-1 { grid-column: 1; grid-row: 1; }
+        .spot-2 { grid-column: 3; grid-row: 1; }
+        .spot-3 { grid-column: 1; grid-row: 2; }
+        .spot-4 { grid-column: 1; grid-row: 3; }
+        .vip-limo {
+            grid-column: 3;
+            grid-row: 2 / span 2;
+            background: #3b0764;
+            border-color: #a855f7;
+            font-size: clamp(18px, 4vw, 32px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garage-container">
+        <h1>CSS Grid Parkeringshus (2D)</h1>
+        
+        <div class="grid-garage">
+            <div class="roadway">⬇️ INFART / KÖRBANA ⬆️</div>
+
+            <div class="parking-spot spot-1">🚗</div>
+            <div class="parking-spot spot-2">🚕</div>
+            <div class="parking-spot spot-3">🚙</div>
+            <div class="parking-spot spot-4">🚌</div>
+            <div class="parking-spot vip-limo">🚐💨</div>
+        </div>
+    </div>
+
+</body>
+</html>
