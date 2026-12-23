@@ -1,5 +1,5 @@
-# lexicon-fullstack-developer
-## 05 Frontend
+# Lexicon - Fullstack Developer
+## 05 - Frontend
 
 | Beskrivning | Övning | Lösning |
 | --- | --- | --- |
