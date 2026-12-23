@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Övning 1 • Det linjära garaget</title>
+<style>
+body { margin: 0; background: #f3f7f5; color: #1e293b; font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 860px; margin: 3vw auto; padding: clamp(16px,4vw,36px); background: white; border-top: 5px solid #16a34a; border-radius: 10px; }
+h1,h2,b { color: #14532d; }
+h1 { font-size: clamp(1.5rem,4vw,2rem); margin: .4em 0; }
+h2 { font-size: 1.3rem; border-bottom: 1px solid #bbf7d0; }
+b,code { background: #dcfce7; padding: .2em .5em; border-radius: .5em; }
+b { font-size: .85rem; letter-spacing: .05em; }
+aside { padding: .8em 1em; background: #f4faf6; border-left: 4px solid #16a34a; }
+li { margin-bottom: .5em; }
+figure { margin: 0; padding: 3%; background: #0f172a; border-radius: 10px; text-align: center; }
+figcaption { color: #22d3ee; font-weight: bold; margin-bottom: 1em; }
+.garage { display: flex; flex-wrap: wrap; gap: min(1.5vw,12px); padding: 3%; background: #1e293b; border: 2px solid #475569; border-radius: 8px; }
+span { flex: 1 0 20%; box-sizing: border-box; background: #334155; border: 2px dashed orange; border-radius: 5px; font-size: clamp(20px,4vw,38px); line-height: 2.3; }
+</style>
+</head>
+<body>
+<main>
+<b>ÖVNING 1 • CSS FLEXBOX</b>
+<h1>”Det linjära garaget” (Flexbox)</h1>
+<aside><strong>Fokus:</strong> Att behärska Flexbox rader, kolumner, wrapping och att fördela utrymme jämnt.</aside>
+<h2>Instruktion</h2>
+<p><strong>Uppgift:</strong> Du har fått ett parkeringsgarage i HTML med ett antal bilar. Just nu är garaget helt oorganiserat och bilarna ligger i en enda lång röra. Din uppgift är att använda Flexbox i CSS för att ställa i ordning garaget enligt följande krav:</p>
+<ol>
+  <li>Garaget ska ha en bredd på maximalt <code>800px</code> och vara centrerat på skärmen.</li>
+  <li>Parkeringsplatserna ska ligga på rader bredvid varandra.</li>
+  <li>Om det blir för många bilar på en rad ska de automatiskt spilla över till en ny rad under (<code>flex-wrap</code>).</li>
+  <li>Det ska vara ett snyggt och jämnt avstånd (mellanrum) mellan varje parkeringsruta.</li>
+  <li>Inuti varje parkeringsruta ska bilen (🚗) vara helt centrerad både vågrätt och lodrätt.</li>
+</ol>
+<h2>Startkod (HTML)</h2>
+<aside>HTML-struktur. Den innehåller klasser för garaget, rutorna och bilarna samt lite färg-id för bilarna.<br>
+📁 Använd filen <code>Övning1.html</code></aside>
+<h2>Exempel på slutresultat</h2>
+<figure>
+  <figcaption>Flexbox Parkeringsgarage</figcaption>
+  <div class="garage" role="img" aria-label="Åtta bilar centrerade i varsin ruta på två rader">
+    <span>🚗</span><span>🚗</span><span>🚗</span><span>🚗</span>
+    <span>🚗</span><span>🚗</span><span>🚗</span><span>🚗</span>
+  </div>
+</figure>
+</main>
+</body>
+</html>
